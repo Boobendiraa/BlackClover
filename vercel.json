@@ -1,0 +1,50 @@
+
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "black_clover": {
+      "root": "Black_CLover",
+      "framework": "fastapi"
+    },
+    "backend": {
+      "root": "Black_CLover/backend",
+      "framework": "fastapi",
+      "bindings": [
+        {
+          "type": "service",
+          "service": "sandbox-mcp",
+          "format": "url",
+          "env": "SANDBOX_MCP_URL"
+        }
+      ]
+    },
+    "frontend": {
+      "root": "Black_CLover/frontend",
+      "framework": "vite"
+    },
+    "sandbox-mcp": {
+      "root": "Black_CLover/sandbox-mcp",
+      "runtime": "python"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api",
+      "destination": {
+        "service": "backend"
+      }
+    },
+    {
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "backend"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "frontend"
+      }
+    }
+  ]
+}
